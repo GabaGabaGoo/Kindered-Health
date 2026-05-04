@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kindred Health</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+</head>
+<body>
+
+  <!-- ════════════════════ LOGIN PAGE ════════════════════ -->
+  <div id="login-page">
+    <div class="login-left">
+      <div class="login-left-inner">
+        <div class="brand">
+          <div class="brand-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2v-5h2v5zm0-7h-2V7h2v2z"/></svg>
+          </div>
+          <span class="brand-name">Kindred Health</span>
+        </div>
+
+        <h1 class="login-headline">Your health,<br><em>simplified.</em></h1>
+        <p class="login-sub">Access your appointments, prescriptions, test results, and messages — all in one secure, intuitive portal.</p>
+
+        <div class="login-stats">
+          <div class="stat">
+            <span class="stat-num">12k+</span>
+            <span class="stat-label">Active Patients</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">340+</span>
+            <span class="stat-label">Providers</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">98%</span>
+            <span class="stat-label">Satisfaction</span>
+          </div>
+        </div>
+      </div>
+      <div class="login-decor"></div>
+    </div>
+
+    <div class="login-right">
+      <div class="login-card">
+        <h2>Welcome back</h2>
+        <p>Sign in to your Kindred Health account</p>
+
+        <div class="role-tabs">
+          <button class="role-tab active" onclick="selectRole(this,'Patient')">Patient</button>
+          <button class="role-tab" onclick="selectRole(this,'Provider')">Provider</button>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="login-email" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-pass" placeholder="••••••••" />
+        </div>
+
+        <div class="form-row">
+          <label class="checkbox-label">
+            <input type="checkbox" /> Remember me
+          </label>
+          <a href="#" class="link">Forgot password?</a>
+        </div>
+
+        <button class="btn-login" onclick="doLogin()">Sign In</button>
+
+        <div class="login-divider"><span>Need help?</span></div>
+        <p class="help-text">Contact your administrator or call <strong>(800) 555-0182</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════ DASHBOARD PAGE ════════════════════ -->
+  <div id="dashboard-page">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2v-5h2v5zm0-7h-2V7h2v2z"/></svg>
+        </div>
+        <span class="sidebar-brand-name">Kindred</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Main</div>
+
+        <a class="nav-item active" href="#dashboard-page" onclick="navClick(this)">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-item" href="#appointment-list-body" onclick="navClick(this)">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/></svg>
+          <span>Appointments</span>
+        </a>
+        <a class="nav-item" href="#message-preview-container" onclick="navClick(this)">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+          <span>Messages</span>
+        </a>
+
+        <div class="nav-section-label" style="margin-top:16px;">Health</div>
+
+        <a id='med-nav-item' class="nav-item" href="#med-container" onclick="navClick(this)">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-2.18c.07-.44.18-.88.18-1.36C18 2.53 15.47 0 12.36 0c-1.73 0-3.24.87-4.2 2.2L12 6H5.82l-2-2H2L5 11l-3 3h1.82l2-2H12l-3.82 5H12c.85 0 1.62-.35 2.17-.93L20 9.82V7c0-.55-.45-1-1-1h-1v-1z"/></svg>
+          <span>Medications</span>
+        </a>
+        <a id="refill-nav-item" class="nav-item hidden" href="#refill-request-container" onclick="navClick(this)">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-2.18c.07-.44.18-.88.18-1.36C18 2.53 15.47 0 12.36 0c-1.73 0-3.24.87-4.2 2.2L12 6H5.82l-2-2H2L5 11l-3 3h1.82l2-2H12l-3.82 5H12c.85 0 1.62-.35 2.17-.93L20 9.82V7c0-.55-.45-1-1-1h-1v-1z"/></svg>
+          <span>Refill Requests</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user" onclick="showLogout()">
+          <div class="avatar" id="dash-avatar">JD</div>
+          <div class="user-info">
+            <div class="user-name" id="dash-name">Jane Doe</div>
+            <div class="user-role" id="dash-role">Patient</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <span class="topbar-title">Dashboard</span>
+      <div class="topbar-actions">
+        <button class="icon-btn" onclick="showToast('No new alerts')">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+          <span class="notif-dot"></span>
+        </button>
+        <button class="icon-btn" onclick="showToast('Settings coming soon')">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="main">
+      <div class="page-header">
+        <h1>Good morning, <span id="greeting-name">Jane</span> 👋</h1>
+        <p id="greeting-date">Sunday, April 6, 2026</p>
+      </div>
+
+      <!-- Stat cards -->
+      <div class="stat-cards">
+        <div class="stat-card">
+          <div class="stat-icon si-teal">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/></svg>
+          </div>
+          <div class="stat-body">
+            <div class="stat-card-num" id="upcoming-apt-count">3</div>
+            <div class="stat-card-label">Upcoming Appointments</div>
+            <div class="stat-card-trend trend-up" id="upcoming-apt-this-week">↑ 1 this week</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon si-gold">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+          </div>
+          <div class="stat-body">
+            <div class="stat-card-num" id="recent-message-count">8</div>
+            <div class="stat-card-label">Recent Messages</div>
+            <!--<div class="stat-card-trend trend-down">↑ 3 new today</div>-->
+          </div>
+        </div>
+        <!--
+        <div class="stat-card">
+          <div class="stat-icon si-red">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/></svg>
+          </div>
+          <div class="stat-body">
+            <div class="stat-card-num">13</div>
+            <div class="stat-card-label">New Test Results</div>
+            <div class="stat-card-trend trend-down">Needs review</div>
+          </div>
+        </div>
+        -->
+        <div class="stat-card">
+          <div class="stat-icon si-purp">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-2.18c.07-.44.18-.88.18-1.36C18 2.53 15.47 0 12.36 0c-1.73 0-3.24.87-4.2 2.2L12 6H5.82l-2-2H2L5 11l-3 3h1.82l2-2H12l-3.82 5H12c.85 0 1.62-.35 2.17-.93L20 9.82V7c0-.55-.45-1-1-1h-1V5z"/></svg>
+          </div>
+          <div class="stat-body">
+            <div class="stat-card-num" id="active-med-count">5</div>
+            <div class="stat-card-label" id="med-count-label">Active Medications</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="card" style="margin-bottom:24px;">
+        <div class="card-header"><h3>Quick Actions</h3></div>
+        <div class="quick-actions">
+          <button class="qa-btn" id="book-appt-qa" onclick="showTimeModal('Book Appointment','Schedule a new appointment with your provider.')">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zm-7-7h5v5h-5z"/></svg>
+            Book Appointment
+          </button>
+          <button class="qa-btn" id="show-refill-qa" onclick="showRefillModal('Request Refill','Send a refill request to your provider.')">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M20 6h-2.18c.07-.44.18-.88.18-1.36C18 2.53 15.47 0 12.36 0c-1.73 0-3.24.87-4.2 2.2L12 6H5.82l-2-2H2L5 11l-3 3h1.82l2-2H12l-3.82 5H12c.85 0 1.62-.35 2.17-.93L20 9.82V7c0-.55-.45-1-1-1h-1V5z"/></svg>
+            Request Refill
+          </button>
+          <button class="qa-btn hidden" id="handle-refill-qa" onclick="showProviderRefillModal('Refill Request','Approve or Reject refill requests.')">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M20 6h-2.18c.07-.44.18-.88.18-1.36C18 2.53 15.47 0 12.36 0c-1.73 0-3.24.87-4.2 2.2L12 6H5.82l-2-2H2L5 11l-3 3h1.82l2-2H12l-3.82 5H12c.85 0 1.62-.35 2.17-.93L20 9.82V7c0-.55-.45-1-1-1h-1V5z"/></svg>
+            View Refill Requests
+          </button>
+          <button class="qa-btn" id="send-message-qa" onclick="showMessageModal('Send Message','Securely send a message')">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+            Send Message
+          </button>
+          <button class="qa-btn" id="update-info-qa" onclick="showUpdateModal('Update Information','Update your personal and insurance details.')">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+            Update Information
+          </button>
+          <button class="qa-btn" id="emergency-contact-qa" onclick="showECModal('Emergency Contacts','View and update your emergency contacts.')">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            Emergency Contacts
+          </button>
+          <button class="qa-btn" id='insurance-qa' onclick="showInsuranceModal('Insurance','View and update your insurance.')">
+            <svg viewBox="0 0 16 16" fill="currentColor" width="16" height="16"><path d="M10 1H6V6L1 6V10H6V15H10V10H15V6L10 6V1Z"/></svg>
+            Insurance
+          </button>
+          <button class="qa-btn hidden" id='pv-insurance-qa' onclick="showProviderInsuranceModal('Insurance','View and update your insurance.')">
+            <svg viewBox="0 0 16 16" fill="currentColor" width="16" height="16"><path d="M10 1H6V6L1 6V10H6V15H10V10H15V6L10 6V1Z"/></svg>
+            Insurance
+          </button>
+        </div>
+      </div>
+
+      <!-- Main grid -->
+      <div class="content-grid">
+        <div style="display:flex;flex-direction:column;gap:24px;">
+
+          <!-- Appointments -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Upcoming Appointments</h3>
+            </div>
+            <table class="appt-table">
+              <thead>
+                <tr>
+                  <th id="upcoming-appt-type-label">Provider</th>
+                  <th>Date & Time</th>
+                  <th>Location</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="appointment-list-body">
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Messages preview -->
+          <div class="card" id="message-preview-container">
+            <div class="card-header">
+              <h3>Recent Messages</h3>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Right column -->
+        <div class="right-col">
+
+          <!-- Medications -->
+          <div class="card" id="med-container">
+            <div class="card-header">
+              <h3>Active Medications</h3>
+            </div>
+          </div>
+
+          <!-- Provider Refill Requests -->
+          <div class="card hidden" id="refill-request-container">
+            <div class="card-header">
+              <h3>Refill Requests</h3>
+            </div>
+          </div>
+
+          <!-- Medications -->
+          <div class="card" id="postvisit-container">
+            <div class="card-header"><h3>Post-Visit Summaries</h3></div>
+          </div>
+          <!-- Test results -->
+          <!--
+          <div class="card">
+            <div class="card-header">
+              <h3>Latest Results</h3>
+              <a href="#" onclick="showToast('Viewing all results')">View All (13)</a>
+            </div>
+            <div class="result-item">
+              <div class="result-icon si-teal" style="background:var(--teal-pale)">
+                <svg viewBox="0 0 24 24" fill="var(--teal)"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>
+              </div>
+              <div class="result-info">
+                <div class="result-name">Complete Blood Count</div>
+                <div class="result-date">Mar 20, 2026 · <span style="color:#1a9e70;font-weight:600">Normal</span></div>
+              </div>
+            </div>
+            <div class="result-item">
+              <div class="result-icon" style="background:#fef5e4">
+                <svg viewBox="0 0 24 24" fill="var(--gold)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+              </div>
+              <div class="result-info">
+                <div class="result-name">HbA1c Panel</div>
+                <div class="result-date">Mar 20, 2026 · <span style="color:var(--gold);font-weight:600">Review</span></div>
+              </div>
+            </div>
+            <div class="result-item">
+              <div class="result-icon" style="background:#fdeaea">
+                <svg viewBox="0 0 24 24" fill="var(--red)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+              </div>
+              <div class="result-info">
+                <div class="result-name">Lipid Panel</div>
+                <div class="result-date">Feb 27, 2026 · <span style="color:var(--red);font-weight:600">Abnormal</span></div>
+              </div>
+            </div>
+          </div>
+    -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ════════ MODAL ════════ -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <h3 id="modal-title">Action</h3>
+      <p id="modal-desc">Description goes here.</p>
+      <div class="form-group">
+        <label>Notes / Details</label>
+        <input type="text" placeholder="Optional notes…" />
+
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="submitModal()">Submit Request</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ TIME MODAL ════════ -->
+  <div class="modal-overlay" id="time-modal-overlay">
+    <div class="modal">
+      <h3 id="time-modal-title">Action</h3>
+      <p id="time-modal-desc">Description goes here.</p>
+
+      <div class="form-group">
+        <label for="appointment-time">Choose a date and time:</label>
+        <input type="text" id="appointment-time">
+        <label>Provider</label>
+        <select id="provider-dropdown" name="provider">
+          <option value="" disabled selected>Select a provider...</option>
+
+        </select>
+        <script>
+          // Target the input field by its ID
+          flatpickr("#appointment-time", {
+            enableTime: true,          // Allows time selection
+            dateFormat: "Y-m-d h:i K", // Formats as Year-Month-Day Hour:Minute AM/PM
+            minDate: "today",          // Disables past dates
+            minuteIncrement: 10        // Only allows 10-minute intervals
+          });
+        </script>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeTimeModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="submitTimeModal()">Submit Request</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ════════ Prescription Refill MODAL ════════ -->
+  <div class="modal-overlay" id="refill-modal-overlay">
+    <div class="modal">
+      <h3 id="refill-modal-title">Action</h3>
+      <p id="refill-modal-desc">Description goes here.</p>
+
+      <div class="form-group">
+        <label>Prescription</label>
+        <select id="refill-dropdown" name="prescription">
+          <option value="" disabled selected>Select a prescription...</option>
+
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeRefillModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="submitRefillModal()">Submit Request</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ Send Message MODAL ════════ -->
+  <div class="modal-overlay" id="message-modal-overlay">
+    <div class="modal">
+      <h3 id="message-modal-title">Action</h3>
+      <p id="message-modal-desc">Description goes here.</p>
+
+      <div class="form-group">
+        <label for="message-provider-dropdown">Recipient</label>
+        <select id="message-provider-dropdown" name="prescription">
+          <option value="" disabled selected>Select a prescription...</option>
+        </select>
+        <label for="message-modal-textbox">Message</label>
+        <textarea rows="10" cols="50" id="message-modal-textbox" name="message-modal-textbox"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeMessageModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="submitMessageModal()">Submit Request</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ UPDATE INFO MODAL ════════ -->
+  <div class="modal-overlay" id="update-info-modal-overlay">
+    <div class="modal">
+      <h3 id="update-info-modal-title">Action</h3>
+      <p id="update-info-modal-desc">Description goes here.</p>
+      <div class="form-group">
+        <label for="update-dob-modal">*Enter your new DOB:</label>
+        <input type="text" id="update-dob-modal">
+        <label for="update-phone-modal">*Enter your new phone number:</label>
+        <input type="text" id="update-phone-modal">
+        <label for="update-ssn-modal">*Enter your new SSN:</label>
+        <input type="text" id="update-ssn-modal">
+        <label for="update-fname-modal">*Enter your first name:</label>
+        <input type="text" id="update-fname-modal">
+        <label for="update-mi-modal">Enter your middle initial:</label>
+        <input type="text" id="update-mi-modal">
+        <label for="update-lname-modal">*Enter your last name:</label>
+        <input type="text" id="update-lname-modal">
+        <script>
+          // Target the input field by its ID
+          flatpickr("#update-dob-modal", {
+            dateFormat: "Y-m-d", // Formats as Year-Month-Day Hour:Minute AM/PM
+          });
+        </script>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeUpdateModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="submitUpdateModal()">Submit Request</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ UPDATE INFO MODAL ════════ -->
+  <div class="modal-overlay" id="pv-update-info-modal-overlay">
+    <div class="modal">
+      <h3 id="pv-update-info-modal-title">Action</h3>
+      <p id="pv-update-info-modal-desc">Description goes here.</p>
+      <div class="form-group">
+        <label for="pv-update-speciality-modal">*Enter your new speciality:</label>
+        <input type="text" id="pv-update-speciality-modal">
+        <label for="update-phone-modal">*Enter your new phone number:</label>
+        <input type="text" id="pv-update-phone-modal">
+        <label for="update-fname-modal">*Enter your first name:</label>
+        <input type="text" id="pv-update-fname-modal">
+        <label for="update-mi-modal">Enter your middle initial:</label>
+        <input type="text" id="pv-update-mi-modal">
+        <label for="update-lname-modal">*Enter your last name:</label>
+        <input type="text" id="pv-update-lname-modal">
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeProviderUpdateModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="submitProviderUpdateModal()">Submit Request</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ════════ UPDATE EC MODAL ════════ -->
+  <div class="modal-overlay" id="ec-modal-overlay">
+    <div class="widemodal">
+      <h3 id="ec-modal-title">Action</h3>
+      <p id="ec-modal-desc">Description goes here.</p>
+      <div style="display:flex;flex-direction:column;gap:24px;">
+
+        <!-- Appointments -->
+        <div class="card">
+          <table class="ec-table">
+            <thead>
+            <tr>
+              <th>Name</th>
+              <th>Phone Number</th>
+              <th>Relationship</th>
+              <th>Remove</th>
+            </tr>
+            </thead>
+            <tbody id="ec-list-body">
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeECModal()">Exit</button>
+        <button class="btn btn-primary" onclick="addEC()">Add Emergency Contact</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- >===================HANDLE REFILL MODAL============== <\-->
+  <div class="modal-overlay" id="pv-refill-modal-overlay">
+    <div class="widemodal">
+      <h3 id="pv-refill-modal-title">Action</h3>
+      <p id="pv-refill-modal-desc">Description goes here.</p>
+      <div style="display:flex;flex-direction:column;gap:24px;">
+
+        <!-- Appointments -->
+        <div class="card">
+          <table class="ec-table">
+            <thead>
+            <tr>
+              <th>Name</th>
+              <th>Prescription</th>
+              <th>Dosage</th>
+              <th>Approve</th>
+              <th>Reject</th>
+            </tr>
+            </thead>
+            <tbody id="pv-refill-list-body">
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeProviderRefillModal()">Exit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ ADD EC MODAL ════════ -->
+  <div class="modal-overlay" id="add-ec-modal-overlay">
+    <div class="modal">
+      <h3 id="add-ec-modal-title">Action</h3>
+      <p id="add-ec-modal-desc">Description goes here.</p>
+      <div class="form-group">
+        <label for="add-ec-fname-modal">First Name:</label>
+        <input type="text" id="add-ec-fname-modal">
+        <label for="add-ec-lname-modal">Last Name:</label>
+        <input type="text" id="add-ec-lname-modal">
+        <label for="add-ec-phn-modal">Phone Number:</label>
+        <input type="text" id="add-ec-phn-modal">
+        <label for="add-ec-relationship-modal">Relationship:</label>
+        <input type="text" id="add-ec-relationship-modal">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeAddECModal()">Exit</button>
+        <button class="btn btn-primary" onclick="submitAddECModal()">Add Emergency Contact</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ INSURANCE MODAL ════════ -->
+  <div class="modal-overlay" id="insurance-modal-overlay">
+    <div class="modal">
+      <h3 id="insurance-modal-title">Action</h3>
+      <p id="insurance-modal-desc">Description goes here.</p>
+      <div style="display:flex;flex-direction:column;gap:24px;">
+
+        <!-- Appointments -->
+        <div class="card">
+          <table class="ec-table">
+            <thead>
+            <tr>
+              <th>Name</th>
+              <th>Policy Number</th>
+              <th>Remove</th>
+            </tr>
+            </thead>
+            <tbody id="insurance-list-body">
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeInsuranceModal()">Exit</button>
+        <button class="btn btn-primary" onclick="addInsurance()">Add Insurance</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ ADD INSURANCE MODAL ════════ -->
+  <div class="modal-overlay" id="add-insurance-modal-overlay">
+    <div class="modal">
+      <h3 id="add-insurance-modal-title">Action</h3>
+      <p id="add-insurance-modal-desc">Description goes here.</p>
+      <div class="form-group">
+        <label for="insurance-dropdown">Provider</label>
+        <select id="insurance-dropdown" name="insurance">
+        </select>
+        <label for="add-insurance-policynumber-modal">Policy Number:</label>
+        <input type="text" id="add-insurance-policynumber-modal">
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeAddInsuranceModal()">Exit</button>
+        <button class="btn btn-primary" onclick="submitAddInsuranceModal()">Add Insurance</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ════════ Provider INSURANCE MODAL ════════ -->
+  <div class="modal-overlay" id="pv-insurance-modal-overlay">
+    <div class="modal">
+      <h3 id="pv-insurance-modal-title">Action</h3>
+      <p id="pv-insurance-modal-desc">Description goes here.</p>
+      <div style="display:flex;flex-direction:column;gap:24px;">
+
+        <!-- Appointments -->
+        <div class="card">
+          <table class="ec-table">
+            <thead>
+            <tr>
+              <th>Name</th>
+              <th>Remove</th>
+            </tr>
+            </thead>
+            <tbody id="pv-insurance-list-body">
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeProviderInsuranceModal()">Exit</button>
+        <button class="btn btn-primary" onclick="addProviderInsurance()">Add Insurance</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ ADD INSURANCE MODAL ════════ -->
+  <div class="modal-overlay" id="pv-add-insurance-modal-overlay">
+    <div class="modal">
+      <h3 id="pv-add-insurance-modal-title">Action</h3>
+      <p id="pv-add-insurance-modal-desc">Description goes here.</p>
+      <div class="form-group">
+        <label for="pv-insurance-dropdown">Provider</label>
+        <select id="pv-insurance-dropdown" name="insurance">
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" onclick="closeProviderAddInsuranceModal()">Exit</button>
+        <button class="btn btn-primary" onclick="submitProviderAddInsuranceModal()">Add Insurance</button>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+  <!-- ════════ TOAST ════════ -->
+  <div class="toast" id="toast">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+    <span id="toast-msg">Done!</span>
+  </div>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>
